@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 
 /**
  * Represents a single parcel held at the depot.
- *
+ * <p>
  * A valid parcel ID is a single letter, 'C' or 'X', followed by two or three
  * digits (e.g. "C101", "X59"). Weight and every dimension must be strictly
  * positive. Days in depot must not be negative.
@@ -165,7 +165,7 @@ public class Parcel {
 
     /**
      * @return a readable description that includes the ID, weight,
-     *         dimensions, days in depot and collected status
+     * dimensions, days in depot and collected status
      */
     @Override
     public String toString() {

@@ -26,31 +26,42 @@ public class Customer {
      * @throws IllegalArgumentException if any argument is invalid
      */
     public Customer(int sequenceNumber, String name, String parcelId) {
-        // TODO: implement this constructor as described in the Javadoc above.
+        if (sequenceNumber < 0) {
+            throw new IllegalArgumentException("Sequence number must not be negative: " + sequenceNumber);
+        }
+
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Customer name must not be blank");
+        }
+
+        if (parcelId == null || parcelId.isBlank()) {
+            throw new IllegalArgumentException("Parcel Id name must not be blank");
+        }
+
+        this.sequenceNumber = sequenceNumber;
+        this.name = name;
+        this.parcelId = parcelId;
     }
 
     /**
      * @return the customer's sequence number
      */
     public int getSequenceNumber() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+        return sequenceNumber;
     }
 
     /**
      * @return the customer's name
      */
     public String getName() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return name;
     }
 
     /**
      * @return the ID of the parcel the customer wants to collect
      */
     public String getParcelId() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return parcelId;
     }
 
     /**
@@ -62,27 +73,33 @@ public class Customer {
      */
     @Override
     public boolean equals(Object o) {
-        // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+        if (this == o) {
+            return true;
+        }
+
+        if (!(o instanceof Customer)) {
+            return false;
+        }
+
+        Customer other = (Customer) o;
+        return sequenceNumber == other.sequenceNumber && name.equals(other.name) && parcelId.equals(other.parcelId);
     }
 
     /**
      * @return a hash code consistent with equals (based on sequence number,
-     *         name and parcel ID)
+     * name and parcel ID)
      */
     @Override
     public int hashCode() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+        return Objects.hash(sequenceNumber, name, parcelId);
     }
 
     /**
      * @return a readable description that includes the sequence number,
-     *         name and parcel ID
+     * name and parcel ID
      */
     @Override
     public String toString() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return "Customer " + sequenceNumber + ": " + name + ", parcel " + parcelId;
     }
 }
